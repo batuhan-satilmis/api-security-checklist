@@ -63,7 +63,7 @@ The event name is the primary query key. Naming discipline matters: use `noun.ve
 
 ## Redaction at the boundary
 
-Redaction is easy to bolt on and easy to bolt on wrong. Two failure modes I've hit in production:
+Redaction is easy to bolt on and easy to bolt on wrong. Two failure modes I've hit:
 
 1. **Redacting on the way out of the logger, not on the way in.** The unredacted payload lives in memory long enough to be serialized somewhere else — a stack trace on Sentry, a debugger snapshot, a `console.error` that bypassed the logger. Redact at the point the object crosses your process boundary, not on write.
 2. **Redacting the field name but not the field value.** If `password` is redacted but the same string appears in a free-text `notes` field the user pasted into a support form, the redaction misses it.
